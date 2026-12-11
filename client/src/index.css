@@ -136,7 +136,9 @@
 
 @media (min-width: 1280px) {
   .topbar-nav {
+    display: flex;
     flex-direction: row;
+    flex-wrap: nowrap;
     gap: 0.5rem;
   }
 }
