@@ -146,6 +146,7 @@
   outline-offset: 2px;
 }
 
+/* Mobile: the toggle is visible and the nav is hidden until is-open. */
 @media (max-width: 768px) {
   .topbar-nav {
     display: none;
@@ -167,6 +168,7 @@
   }
 }
 
+/* Desktop: the nav is a horizontal row and the toggle is hidden. */
 @media (min-width: 769px) {
   .topbar-nav {
     display: flex;
