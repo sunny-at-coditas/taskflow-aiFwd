@@ -107,3 +107,13 @@
 ::-webkit-scrollbar-track { @apply bg-transparent; }
 ::-webkit-scrollbar-thumb { @apply bg-scrollbar rounded-full; }
 ::-webkit-scrollbar-thumb:hover { @apply bg-scrollbar-hover; }
+
+/* ── Task distribution chart ─────────────────── */
+.task-distribution-chart {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
