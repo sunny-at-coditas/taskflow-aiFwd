@@ -109,6 +109,8 @@
 ::-webkit-scrollbar-thumb:hover { @apply bg-scrollbar-hover; }
 
 /* ── Topbar navigation ─────────────────────── */
+/* The dashboard is a single full-width column: the header sits above the
+   routed content and no fixed left sidebar column is allocated. */
 .topbar-nav {
   display: flex;
   flex-direction: row;
@@ -132,6 +134,35 @@
   color: var(--color-text);
   background-color: var(--color-primary-600);
   font-weight: 600;
+}
+.topbar-nav-link:focus-visible,
+.topbar-menu-toggle:focus-visible {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .topbar-nav {
+    display: none;
+  }
+  .topbar-menu-toggle {
+    display: inline-flex;
+  }
+  .topbar-mobile-menu {
+    display: block;
+  }
+}
+
+@media (min-width: 769px) {
+  .topbar-nav {
+    display: flex;
+  }
+  .topbar-menu-toggle {
+    display: none;
+  }
+  .topbar-mobile-menu {
+    display: none;
+  }
 }
 
 @media (min-width: 1280px) {
