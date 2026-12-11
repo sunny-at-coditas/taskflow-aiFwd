@@ -3,19 +3,10 @@ import { useAuth } from "../context/AuthContext.jsx";
 import { Link } from "react-router";
 import api from "../utils/api.js";
 import Spinner from "../components/Shared/Spinner.jsx";
+import { TaskDistributionChart } from "../components/Shared/TaskDistributionChart.jsx";
 import usePageTitle from "../utils/usePageTitle.js";
 import { useToast } from "../components/Shared/Toast.jsx";
 
-const StatCard = ({ title, value, icon, color, sub }) => (
-  <div className="bg-surface-card border border-border-subtle rounded-xl p-5 animate-slide-up">
-    <div className="flex items-center justify-between mb-3">
-      <span className="text-sm text-text-secondary font-medium">{title}</span>
-      <div className={`w-9 h-9 rounded-lg ${color} flex items-center justify-center`}>{icon}</div>
-    </div>
-    <p className="text-3xl font-bold text-white">{value}</p>
-    {sub && <p className="text-xs text-text-muted mt-1">{sub}</p>}
-  </div>
-);
 
 // Return a greeting based on the user's local hour.
 const getGreeting = (hour) => {
@@ -33,7 +24,7 @@ const getGreeting = (hour) => {
 const Dashboard = () => {
   const { user } = useAuth();
   const greeting = getGreeting(new Date().getHours());
-  const [stats, setStats] = useState({ total: 0, todo: 0, inProgress: 0, done: 0 });
+  const [tasks, setTasks] = useState([]);
   const [recentTasks, setRecentTasks] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -53,12 +44,7 @@ const Dashboard = () => {
         if (controller.signal.aborted) return;
 
         const tasks = data.tasks;
-        setStats({
-          total: tasks.length,
-          todo: tasks.filter((t) => t.status === "todo").length,
-          inProgress: tasks.filter((t) => t.status === "in-progress").length,
-          done: tasks.filter((t) => t.status === "done").length,
-        });
+        setTasks(tasks);
         setRecentTasks(tasks.slice(0, 5));
       } catch (err) {
         if (controller.signal.aborted) return;
@@ -90,20 +76,9 @@ const Dashboard = () => {
         <p className="text-text-muted text-sm mt-1">Here's what's going on with your tasks.</p>
       </div>
 
-      {/* ── Stat Cards ───────────────────── */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <StatCard title="Total Tasks" value={stats.total} color="bg-primary-600/15" sub="All tasks" icon={
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 text-primary-500"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
-        } />
-        <StatCard title="To Do" value={stats.todo} color="bg-surface-hover/50" sub="Pending" icon={
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 text-text-secondary"><circle cx="12" cy="12" r="10" /></svg>
-        } />
-        <StatCard title="In Progress" value={stats.inProgress} color="bg-yellow-500/15" sub="Working on" icon={
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 text-yellow-500"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
-        } />
-        <StatCard title="Done" value={stats.done} color="bg-emerald-500/15" sub="Completed" icon={
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 text-green-500"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
-        } />
+      {/* ── Task Distribution ────────────── */}
+      <div className="w-full min-w-0 mb-8">
+        <TaskDistributionChart tasks={tasks} />
       </div>
 
       {/* ── Recent Tasks ─────────────────── */}
