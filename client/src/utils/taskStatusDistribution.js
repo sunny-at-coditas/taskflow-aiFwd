@@ -25,7 +25,7 @@ export function getTaskStatusDistribution(tasks) {
       continue;
     }
     const normalized = task.status.trim().toLowerCase().replace(/[\s_]+/g, "-");
-    const key = STATUS_TO_KEY[normalized];
+    const key = Object.hasOwn(STATUS_TO_KEY, normalized) ? STATUS_TO_KEY[normalized] : undefined;
     if (key) {
       counts[key] += 1;
     }
