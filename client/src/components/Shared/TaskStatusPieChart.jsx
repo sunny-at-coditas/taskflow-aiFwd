@@ -192,11 +192,16 @@ export function TaskStatusPieChart({ tasks }) {
   }
 
   const visibleSegments = segments.filter((segment) => segment.count > 0);
-  let cumulativeAngle = 0;
-  const slices = visibleSegments.map((segment) => {
-    const startAngle = cumulativeAngle;
-    cumulativeAngle += (segment.count / total) * FULL_CIRCLE_DEGREES;
-    const endAngle = cumulativeAngle;
+  const slices = visibleSegments.map((segment, index) => {
+    const startAngle = visibleSegments
+      .slice(0, index)
+      .reduce(
+        (sum, previousSegment) =>
+          sum + (previousSegment.count / total) * FULL_CIRCLE_DEGREES,
+        0,
+      );
+    const endAngle =
+      startAngle + (segment.count / total) * FULL_CIRCLE_DEGREES;
     return { ...segment, path: describeSlice(startAngle, endAngle) };
   });
 
