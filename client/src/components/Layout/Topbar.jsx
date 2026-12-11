@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router";
 import Logo from "../Shared/Logo.jsx";
-import Sidebar, { navItems } from "./Sidebar.jsx";
+import { navItems } from "./Sidebar.jsx";
 import { useAuth } from "../../context/AuthContext.jsx";
 
 const Topbar = () => {
@@ -36,7 +36,11 @@ const Topbar = () => {
       <header className="relative z-50 flex h-12 w-full items-center justify-between border-b border-border-subtle bg-surface-card pr-3">
         <Logo collapsed={false} />
 
-        <nav className="topbar-nav" aria-label="Primary">
+        <nav
+          id="primary-navigation"
+          className={`topbar-nav${isMenuOpen ? " is-open" : ""}`}
+          aria-label="Primary"
+        >
           {navItems.map((item) => (
             <NavLink
               key={item.to}
@@ -70,11 +74,11 @@ const Topbar = () => {
 
           <button
             type="button"
-            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-label="Toggle navigation"
             aria-expanded={isMenuOpen}
-            aria-controls="mobile-navigation"
+            aria-controls="primary-navigation"
             onClick={() => setIsMenuOpen((prev) => !prev)}
-            className="topbar-menu-toggle inline-flex h-10 w-10 items-center justify-center rounded-lg
+            className="topbar-toggle inline-flex h-10 w-10 items-center justify-center rounded-lg
               text-text-secondary hover:text-white hover:bg-surface-raised"
           >
             {isMenuOpen ? (
@@ -107,16 +111,6 @@ const Topbar = () => {
           </button>
         </div>
       </header>
-
-      {isMenuOpen && (
-        <div
-          id="mobile-navigation"
-          className="topbar-mobile-menu fixed left-0 top-12 bottom-0 right-0 z-40 overflow-y-auto bg-black/60 backdrop-blur-xs"
-          onClick={(e) => e.target === e.currentTarget && setIsMenuOpen(false)}
-        >
-          <Sidebar mobileOpen />
-        </div>
-      )}
     </>
   );
 };

@@ -117,6 +117,10 @@
   align-items: center;
   gap: 0.25rem;
 }
+/* Hidden on desktop; the mobile media query below shows it. */
+.topbar-toggle {
+  display: none;
+}
 .topbar-nav-link {
   display: flex;
   align-items: center;
@@ -136,7 +140,7 @@
   font-weight: 600;
 }
 .topbar-nav-link:focus-visible,
-.topbar-menu-toggle:focus-visible {
+.topbar-toggle:focus-visible {
   outline: 2px solid var(--color-primary-500);
   outline-offset: 2px;
 }
@@ -145,22 +149,29 @@
   .topbar-nav {
     display: none;
   }
-  .topbar-menu-toggle {
-    display: inline-flex;
+  .topbar-nav.is-open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    gap: 0.25rem;
+    padding: 0.5rem;
+    background-color: var(--color-surface-card);
+    border-bottom: 1px solid var(--color-border-subtle);
   }
-  .topbar-mobile-menu {
-    display: block;
+  .topbar-toggle {
+    display: inline-flex;
   }
 }
 
 @media (min-width: 769px) {
   .topbar-nav {
     display: flex;
+    flex-direction: row;
   }
-  .topbar-menu-toggle {
-    display: none;
-  }
-  .topbar-mobile-menu {
+  .topbar-toggle {
     display: none;
   }
 }
