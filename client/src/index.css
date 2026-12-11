@@ -107,3 +107,36 @@
 ::-webkit-scrollbar-track { @apply bg-transparent; }
 ::-webkit-scrollbar-thumb { @apply bg-scrollbar rounded-full; }
 ::-webkit-scrollbar-thumb:hover { @apply bg-scrollbar-hover; }
+
+/* ── Topbar navigation ─────────────────────── */
+.topbar-nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
+}
+.topbar-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  color: var(--color-text-secondary);
+  transition: color 0.2s, background-color 0.2s;
+}
+.topbar-nav-link:hover {
+  color: var(--color-text);
+  background-color: var(--color-surface-raised);
+}
+.topbar-nav-link.active {
+  color: var(--color-text);
+  background-color: var(--color-primary-600);
+  font-weight: 600;
+}
+
+@media (min-width: 1280px) {
+  .topbar-nav {
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+}

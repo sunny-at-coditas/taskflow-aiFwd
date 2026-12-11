@@ -4,7 +4,7 @@ import { useAuth } from "../../context/AuthContext.jsx";
 import Logo from "../Shared/Logo.jsx";
 import Tooltip from "../Shared/Tooltip.jsx";
 
-const navItems = [
+export const navItems = [
   {
     to: "/dashboard",
     icon: (

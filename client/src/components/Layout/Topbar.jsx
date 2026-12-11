@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { useLocation } from "react-router";
+import { NavLink, useLocation } from "react-router";
 import Logo from "../Shared/Logo.jsx";
-import Sidebar from "./Sidebar.jsx";
+import Sidebar, { navItems } from "./Sidebar.jsx";
 
 const Topbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -27,6 +27,21 @@ const Topbar = () => {
     <>
       <header className="relative z-50 flex h-12 w-full items-center justify-between border-b border-border-subtle bg-surface-card pr-3 md:hidden">
         <Logo collapsed={false} />
+
+        <nav className="topbar-nav">
+          {navItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              aria-label={item.label}
+              className={({ isActive }) =>
+                `topbar-nav-link${isActive ? " active" : ""}`
+              }
+            >
+              {item.icon}
+            </NavLink>
+          ))}
+        </nav>
 
         <button
           type="button"
