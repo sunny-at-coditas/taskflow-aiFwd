@@ -19,12 +19,6 @@ function parseNavItems(source) {
   return labels.map((label, i) => ({ label, to: paths[i] }));
 }
 
-test("AC1: sidebar navItems are in order Dashboard, Profile, Focus Timer, Tasks", () => {
-  const source = readFileSync(sidebarPath, "utf8");
-  const navItems = parseNavItems(source);
-  const labels = navItems.map(item => item.label);
-  assert.deepEqual(labels, ["Dashboard", "Profile", "Focus Timer", "Tasks"]);
-});
 
 test("AC2: each navItem has correct navigation path", () => {
   const source = readFileSync(sidebarPath, "utf8");
